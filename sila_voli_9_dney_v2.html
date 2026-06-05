@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Сила воли" />
+  <title>Сила воли — 9 дней</title>
+  <style>
+    :root{
+      --bg1:#070b16;
+      --bg2:#111827;
+      --card:#182235;
+      --card2:#223047;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --line:rgba(255,255,255,.14);
+      --green:#22c55e;
+      --yellow:#facc15;
+      --red:#ef4444;
+      --blue:#38bdf8;
+      --purple:#a78bfa;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      padding:18px;
+      padding-bottom:48px;
+    }
+    .app{max-width:560px;margin:0 auto}
+    h1{font-size:32px;margin:14px 0 6px;line-height:1.05}
+    .sub{color:var(--muted);font-size:15px;line-height:1.35;margin-bottom:14px}
+    .card{
+      background:rgba(24,34,53,.94);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:17px;
+      margin:14px 0;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .topgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .box{
+      background:var(--card2);
+      border-radius:20px;
+      padding:16px 10px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .big{font-size:34px;font-weight:900;line-height:1}
+    .label{font-size:13px;color:var(--muted);margin-top:8px}
+    .progress{
+      height:16px;border-radius:999px;background:#0f172a;overflow:hidden;border:1px solid var(--line);margin-top:14px
+    }
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));transition:.2s}
+    .rules ul{margin:10px 0 0 18px;padding:0;color:var(--muted);line-height:1.55}
+    .dayHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .dayTitle{font-size:22px;font-weight:900}
+    .pill{font-size:13px;border-radius:999px;padding:6px 10px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#bae6fd;white-space:nowrap}
+    .fastPill{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.4);color:#ddd6fe}
+    .check{
+      display:flex;align-items:center;gap:12px;
+      padding:14px;margin:10px 0;border-radius:17px;
+      background:rgba(255,255,255,.055);border:1px solid var(--line);
+      font-size:16px;line-height:1.25;
+    }
+    input[type="checkbox"]{width:26px;height:26px;accent-color:var(--green);flex:0 0 auto}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input, textarea{
+      width:100%;border-radius:16px;border:1px solid var(--line);
+      background:#0f172a;color:var(--text);font-size:16px;
+      padding:13px 14px;outline:none;
+    }
+    textarea{min-height:74px;resize:vertical;margin-top:10px}
+    .caption{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.35}
+    .result{
+      margin-top:12px;padding:15px;border-radius:18px;
+      font-weight:900;font-size:18px;line-height:1.3;
+    }
+    .ok{background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.38);color:#bbf7d0}
+    .mid{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.38);color:#fef08a}
+    .bad{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.38);color:#fecaca}
+    button{
+      width:100%;border:0;border-radius:18px;padding:15px 14px;
+      font-size:17px;font-weight:900;margin-top:10px;
+      color:#07111f;background:#f8fafc;
+    }
+    .danger{background:rgba(239,68,68,.17);border:1px solid rgba(239,68,68,.4);color:#fecaca}
+    .ghost{background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#bae6fd}
+    .small{font-size:13px;color:var(--muted);line-height:1.45}
+    .medal{font-size:42px;margin-right:7px;vertical-align:middle}
+    .warning{color:#fde68a;font-size:14px;line-height:1.45}
+    .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+    .tab{padding:12px;border-radius:16px;background:rgba(255,255,255,.06);text-align:center;font-weight:800;border:1px solid var(--line)}
+    .active{background:rgba(34,197,94,.20);border-color:rgba(34,197,94,.45)}
+  </style>
+</head>
+<body>
+<div class="app">
+  <h1>Сила воли — 9 дней</h1>
+  <div class="sub">8 обычных дней + 9-й день силы воли: только вода. Все данные сохраняются на этом iPhone в Safari.</div>
+
+  <div class="card topgrid">
+    <div class="box">
+      <div class="big" id="scoreMain">0/29</div>
+      <div class="label">общие баллы</div>
+    </div>
+    <div class="box">
+      <div class="big" id="percentMain">0%</div>
+      <div class="label">выполнение</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Прогресс</b>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="caption" id="streaks">Без сладкого: 0 дней подряд. После 18:00: 0 дней подряд.</div>
+  </div>
+
+  <div class="card rules">
+    <b>Правила челленджа</b>
+    <ul>
+      <li>Дни 1–8: после 18:00 никакой еды. Можно воду и чай без сахара.</li>
+      <li>Дни 1–8: без сладкого.</li>
+      <li>Каждый день: минимум 1,5 л воды. Цель — 2 л.</li>
+      <li>День 9: только вода, без еды.</li>
+    </ul>
+    <div class="warning">Важно: день 9 лучше делать только в выходной день и только при хорошем самочувствии. Для водителя автобуса нельзя рисковать концентрацией.</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="scrollToDay(1)">День 1</div>
+    <div class="tab" onclick="scrollToDay(5)">День 5</div>
+    <div class="tab" onclick="scrollToDay(9)">День 9</div>
+  </div>
+
+  <div id="days"></div>
+
+  <div class="card">
+    <b>Итог 9 дней</b>
+    <div id="finalResult" class="result bad">Пока рано делать вывод. Заполни дни.</div>
+    <div class="small">
+      🥇 26–29 — Железная воля<br>
+      🥈 22–25 — Сильная воля<br>
+      🥉 18–21 — Хороший результат<br>
+      🔄 меньше 18 — повторить цикл
+    </div>
+    <button onclick="saveNow()">Сохранить</button>
+    <button class="ghost" onclick="newCycle()">Начать новый 9-дневный цикл</button>
+    <button class="danger" onclick="resetAll()">Сбросить всё</button>
+  </div>
+</div>
+
+<script>
+const KEY="armen_willpower_9days_v2";
+
+function emptyDay(i){
+  return {
+    noFoodAfter18:false,
+    noSweet:false,
+    waterOk:false,
+    fasting:false,
+    waterLiters:"",
+    weight:"",
+    mood:"",
+    note:"",
+    day:i
+  }
+}
+
+let data = JSON.parse(localStorage.getItem(KEY));
+if(!data){
+  data={cycle:1, days:Array.from({length:9},(_,i)=>emptyDay(i+1)), history:[]};
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+
+function dayScore(d, idx){
+  if(idx===8) return d.fasting ? 5 : 0;
+  return Number(d.noFoodAfter18)+Number(d.noSweet)+Number(d.waterOk);
+}
+
+function totalScore(){return data.days.reduce((s,d,i)=>s+dayScore(d,i),0);}
+
+function render(){
+  const wrap=document.getElementById("days");
+  wrap.innerHTML="";
+  data.days.forEach((d,i)=>{
+    const fast=i===8;
+    const sc=dayScore(d,i);
+    const max=fast?5:3;
+    const card=document.createElement("div");
+    card.className="card";
+    card.id="day"+(i+1);
+    card.innerHTML=`
+      <div class="dayHead">
+        <div class="dayTitle">День ${i+1}</div>
+        <div class="pill ${fast?"fastPill":""}">${sc}/${max} баллов</div>
+      </div>
+      ${fast ? fastHtml(d,i) : normalHtml(d,i)}
+      <div class="row">
+        <div>
+          <input type="number" step="0.1" min="0" placeholder="Вес утром, кг" value="${escapeHtml(d.weight)}" oninput="setVal(${i},'weight',this.value)">
+          <div class="caption">Например: 71.5</div>
+        </div>
+        <div>
+          <input type="text" placeholder="Настроение" value="${escapeHtml(d.mood)}" oninput="setVal(${i},'mood',this.value)">
+          <div class="caption">Например: нормально</div>
+        </div>
+      </div>
+      <textarea placeholder="Заметка: что было сложно, был ли срыв..." oninput="setVal(${i},'note',this.value)">${escapeHtml(d.note)}</textarea>
+    `;
+    wrap.appendChild(card);
+  });
+  summary();
+}
+
+function normalHtml(d,i){
+  return `
+    <label class="check">
+      <input type="checkbox" ${d.noFoodAfter18?"checked":""} onchange="setCheck(${i},'noFoodAfter18',this.checked)">
+      <span>Не ел после 18:00</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" ${d.noSweet?"checked":""} onchange="setCheck(${i},'noSweet',this.checked)">
+      <span>Не ел сладкое</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" ${d.waterOk?"checked":""} onchange="setCheck(${i},'waterOk',this.checked)">
+      <span>Выпил минимум 1,5 л воды</span>
+    </label>
+    <input type="number" step="0.1" min="0" placeholder="Сколько воды выпил? Например 2" value="${escapeHtml(d.waterLiters)}" oninput="setWater(${i},this.value)">
+    <div class="caption">Если 1,5 л или больше — галочка воды ставится автоматически.</div>
+  `;
+}
+
+function fastHtml(d,i){
+  return `
+    <label class="check">
+      <input type="checkbox" ${d.fasting?"checked":""} onchange="setCheck(${i},'fasting',this.checked)">
+      <span>День голодания: только вода, без еды</span>
+    </label>
+    <input type="number" step="0.1" min="0" placeholder="Сколько воды выпил? Например 2" value="${escapeHtml(d.waterLiters)}" oninput="setVal(${i},'waterLiters',this.value)">
+    <div class="caption">День 9 даёт 5 баллов, если весь день была только вода.</div>
+  `;
+}
+
+function setCheck(i,k,v){data.days[i][k]=v;save();render();}
+function setVal(i,k,v){data.days[i][k]=v;save();}
+function setWater(i,v){
+  data.days[i].waterLiters=v;
+  const n=parseFloat(v.replace(",","."));
+  data.days[i].waterOk = !isNaN(n) && n>=1.5;
+  save();render();
+}
+
+function summary(){
+  const score=totalScore();
+  const pct=Math.round(score/29*100);
+  document.getElementById("scoreMain").textContent=score+"/29";
+  document.getElementById("percentMain").textContent=pct+"%";
+  document.getElementById("bar").style.width=pct+"%";
+
+  let sweetStreak=0, foodStreak=0;
+  for(let i=0;i<8;i++){
+    if(data.days[i].noSweet) sweetStreak++; else break;
+  }
+  for(let i=0;i<8;i++){
+    if(data.days[i].noFoodAfter18) foodStreak++; else break;
+  }
+  document.getElementById("streaks").textContent=`Без сладкого: ${sweetStreak} дней подряд. После 18:00: ${foodStreak} дней подряд.`;
+
+  const res=document.getElementById("finalResult");
+  res.className="result";
+  if(score>=26){
+    res.classList.add("ok");
+    res.innerHTML='<span class="medal">🥇</span>Железная воля: '+score+'/29. Переходишь на следующий уровень.';
+  } else if(score>=22){
+    res.classList.add("ok");
+    res.innerHTML='<span class="medal">🥈</span>Сильная воля: '+score+'/29. Очень хороший результат.';
+  } else if(score>=18){
+    res.classList.add("mid");
+    res.innerHTML='<span class="medal">🥉</span>Хороший результат: '+score+'/29. Можно повторить и улучшить.';
+  } else {
+    res.classList.add("bad");
+    res.textContent='Сейчас '+score+'/29. Продолжай заполнять дни.';
+  }
+}
+
+function saveNow(){save();alert("Сохранено на этом iPhone в Safari.");}
+
+function resetAll(){
+  if(confirm("Сбросить текущий цикл?")){
+    data.days=Array.from({length:9},(_,i)=>emptyDay(i+1));
+    save();render();window.scrollTo(0,0);
+  }
+}
+
+function newCycle(){
+  if(confirm("Сохранить текущий результат в историю и начать новый цикл?")){
+    data.history.push({cycle:data.cycle, score:totalScore(), date:new Date().toLocaleDateString("ru-RU"), days:data.days});
+    data.cycle++;
+    data.days=Array.from({length:9},(_,i)=>emptyDay(i+1));
+    save();render();window.scrollTo(0,0);
+  }
+}
+
+function scrollToDay(n){
+  document.getElementById("day"+n).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function escapeHtml(str){
+  return String(str ?? "").replace(/[&<>"']/g, m => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[m]));
+}
+
+render();
+</script>
+</body>
+</html>
